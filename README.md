@@ -60,11 +60,29 @@ Unlike traditional automation tools, **FlowEngine** is built for massive scale.
 ### Installation
 1.  **Clone the Repo:**
     ```bash
-    git clone [https://github.com/22Rupesh/flowengine.git](https://github.com/22Rupesh/flowengine.git)
-    cd FlowEngine
+    git clone https://github.com/22Rupesh/flowengine.git
+    cd flowengine
     ```
 2.  **Setup Environment:**
-    Create `.env` files in `backend`, `worker`, and `hooks` directories based on the `.env.example` files provided.
+    Create local `.env` files in the service directories that need them. Never commit real credentials. The variables actually read by the code are:
+
+    | Variable | Used by | Purpose |
+    | :--- | :--- | :--- |
+    | `DATABASE_URL` | DB, hooks, processor, consumer | PostgreSQL connection string |
+    | `KAFKA_BROKER` | processor, consumer | Kafka bootstrap address |
+    | `JWT_PASSWORD` | primary-backend | JWT signing secret |
+    | `ENCRYPTION_SECRET_KEY` | primary-backend, consumer | Key for encrypting OAuth tokens |
+    | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | primary-backend, consumer | Google OAuth and Sheets access |
+    | `BREVO_API_KEY` | consumer | Transactional email API key |
+    | `FRONTEND_URL` | primary-backend | Allowed CORS origin and OAuth redirect base |
+    | `NEXT_PUBLIC_BACKEND_URL` | zapier-frontend | Backend API base URL |
+
+### Local build (without Docker)
+
+```bash
+npm ci        # installs workspaces and generates the Prisma client
+npm run build # type-checks and builds every TypeScript workspace
+```
 
 3.  **Launch the Stack:**
     ```bash
